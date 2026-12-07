@@ -6,6 +6,10 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 Die Add-on-Version in `config.yaml` wird bei jeder funktionalen oder
 designtechnischen Code-Änderung um eine Patch-Stelle erhöht (Projektregel 2).
 
+## EVMS-Vorbereitung — 07.12.2026
+
+- Vertrag HEMS-Energy-Pilot: Ampere-Felder (`_a`, `new_a`, `schutz_a`) sind veraltet und entfallen, sobald das HEMS den Ampere-Modus entfernt (HEMS D-074). Laufzeit unverändert.
+
 ## EVMS-Vorbereitung — 21.10.2026
 
 - Dokumentation und HEMS-Vertragskopie für additive Watt-Ladeziele abgeglichen.
