@@ -48,19 +48,17 @@ if TYPE_CHECKING:
     from energy_pilot.devices import Device, DeviceExtra
     from energy_pilot.ha_client import HAClient
 
-# Anzeigename je festem Vorschlagsfeld (Watt/Ampere teilen sich den Begriff, Einheit unten).
+# Anzeigename je festem Vorschlagsfeld (Einheit unten).
 # Zusatz-Vorschläge (D-047) tragen Label/Einheit aus der jeweiligen Zusatz-Entität (Device.extras).
 _FIELD_LABEL: dict[str, str] = {
     "prio_vorschlag": "Priorität",
     "freigabe_vorschlag": "Freigabe",
     "geschutzte_mindestleistung_w_vorschlag": "Geschützte Mindestleistung",
-    "geschutzte_mindestleistung_a_vorschlag": "Geschützte Mindestleistung",
 }
 
 # Einheit (HA `unit_of_measurement`) je Feld; Prio/Freigabe sind einheitenlos.
 _FIELD_UNIT: dict[str, str] = {
     "geschutzte_mindestleistung_w_vorschlag": "W",
-    "geschutzte_mindestleistung_a_vorschlag": "A",
 }
 
 INTERFACE_ENTITY = "sensor.energy_pilot_schnittstelle"

@@ -3,7 +3,7 @@
 ## Gerätemodell (`devices.py`)
 
 - `Device` — gefrorene Dataclass: `name`, `label`, `entity_prefix`, `device_class`
-  (`controllable`/`binary`), `output_unit` (`watt`/`ampere`), `extras`, `ai_prompt`.
+  (`controllable`/`binary`), `output_unit` (seit HEMS D-074 immer `watt`), `extras`, `ai_prompt`.
 - `DeviceExtra` — gefrorene Dataclass für eine konfigurierte Zusatz-Entität; leitet
   `kind`, `capture_attrs`, `object_id`, `read_key`, `plan_field`,
   `suggestion_entity_id`, `is_writable_helper`, `should_write_original` aus der
@@ -19,7 +19,7 @@ sinnlos", D-046-Begründung).
 `discover_from_hems_schema()` parst `[{"label":..., "name":..., "items":[{"entity":...}]}]`,
 extrahiert `entity_prefix` per Regex `\.ems_(?P<prefix>.+)_technische_freigabe$`,
 klassifiziert `controllable` (hat `_min_technisch_[wa]`) vs. `binary` (hat `_leistung_w`),
-leitet Ampere-vs-Watt aus dem `_a`-Suffix ab, überspringt Gruppen mit Label "global".
+überspringt Gruppen mit Label "global".
 
 Weil HA **keine** Addon-Startreihenfolge garantiert, ist HEMS beim EP-Start evtl.
 noch nicht erreichbar. Deshalb:

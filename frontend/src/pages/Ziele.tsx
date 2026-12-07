@@ -83,7 +83,7 @@ export function Ziele() {
 }
 
 function ConstraintView({ device }: { device: Constraint }) {
-  const unit = device.output_unit === 'ampere' ? 'A' : 'W'
+  const unit = 'W'
   const rows: [string, string][] = [
     ['Technische Freigabe', device.freigabe === null ? '–' : device.freigabe ? 'Ja' : 'Nein'],
   ]

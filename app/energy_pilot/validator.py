@@ -37,10 +37,9 @@ from energy_pilot.plan_schema import (
     suggestion_keys,
 )
 
-# Geschützte-Mindestleistung-Felder (Watt/Ampere), die gegen [min_power, max_power] geklemmt werden.
+# Geschützte-Mindestleistung-Felder (Watt), die gegen [min_power, max_power] geklemmt werden.
 _PROTECTED_MIN_KEYS = (
     "geschutzte_mindestleistung_w_vorschlag",
-    "geschutzte_mindestleistung_a_vorschlag",
 )
 
 # Prioritäten bilden eine eindeutige, lückenlose Rangfolge in 10er-Schritten ab 10

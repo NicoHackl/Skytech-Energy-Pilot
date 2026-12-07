@@ -1127,15 +1127,14 @@ def _fixed_field_schema(key: str, constraint: DeviceConstraint) -> dict:
         }
     if key == "freigabe_vorschlag":
         return {"type": "BOOLEAN"}
-    # geschutzte_mindestleistung_{w,a}_vorschlag
+    # geschutzte_mindestleistung_w_vorschlag
     prop: dict[str, object] = {"type": "NUMBER"}
     lo = constraint.min_power if constraint.min_power is not None else 0.0
     prop["minimum"] = max(0.0, float(lo))
     if constraint.max_power is not None:
         prop["maximum"] = float(constraint.max_power)
-    einheit = "A" if key.endswith("_a_vorschlag") else "W"
     prop["description"] = (
-        f"Geschützte Mindestleistung in {einheit}, innerhalb der technischen Grenzen des Geräts."
+        "Geschützte Mindestleistung in W, innerhalb der technischen Grenzen des Geräts."
     )
     return prop
 

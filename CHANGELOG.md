@@ -8,6 +8,7 @@ designtechnischen Code-Änderung um eine Patch-Stelle erhöht (Projektregel 2).
 
 ## EVMS-Vorbereitung — 07.12.2026
 
+- **0.0.70: Ampere-Unterstützung entfernt** (HEMS D-074). Regelbare Geräte sind nur noch Watt-Geräte; der Vorschlag `geschutzte_mindestleistung_a` und der Ampere-Vergleich der Plan-Rückkopplung entfallen. Vertrag HEMS-Energy-Pilot 2.1. **Nur zusammen mit SkytechHEMS aktualisieren.**
 - Vertrag HEMS-Energy-Pilot: Ampere-Felder (`_a`, `new_a`, `schutz_a`) sind veraltet und entfallen, sobald das HEMS den Ampere-Modus entfernt (HEMS D-074). Laufzeit unverändert.
 
 ## EVMS-Vorbereitung — 21.10.2026

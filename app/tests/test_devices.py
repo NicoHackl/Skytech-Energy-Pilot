@@ -78,13 +78,6 @@ def test_read_fields_controllable_watt():
     assert not any(k.startswith("extra_") for k in fields)
 
 
-def test_read_fields_controllable_ampere():
-    dev = Device("wallbox", "Wallbox", "wallbox", CONTROLLABLE, output_unit="ampere")
-    fields = _fields_by_key(dev)
-    assert fields["min_technisch"].entity_id == "input_number.ems_wallbox_min_technisch_a"
-    assert fields["max_technisch"].unit == "A"
-
-
 def test_read_fields_include_configured_extras():
     # Zusatz-Entitäten (D-047, generalisiert D-035) erzeugen zusätzliche `extra_*`-Lesefelder.
     extra = DeviceExtra(
@@ -183,7 +176,7 @@ def test_discover_from_hems_schema_classes_and_units():
     assert devices["heizstab"].output_unit == "watt"
     assert devices["heizluefter_1"].device_class == BINARY
     assert devices["wallbox_1"].device_class == CONTROLLABLE
-    assert devices["wallbox_1"].output_unit == "ampere"
+    assert devices["wallbox_1"].output_unit == "watt"  # seit HEMS D-074 nur Watt
 
 
 def test_extended_contract_is_used_without_suffix_guessing():

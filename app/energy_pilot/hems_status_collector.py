@@ -51,7 +51,7 @@ async def _enrich_raw_min(ha_client: object | None, devices: list, status: objec
         )
         if hd is None:
             continue
-        unit = "a" if getattr(device, "output_unit", "watt") == "ampere" else "w"
+        unit = "w"
         key = f"geschuetzte_mindestleistung_{unit}"
         if hd.get(key) is not None:
             continue  # HEMS liefert den Rohwert bereits → kanonisch, nicht überschreiben

@@ -2,7 +2,7 @@
 
 ## Gemeinsamer Contract-Stand — 06.10.2026
 
-Die HEMS-Geräteklasse `battery`, der Ampere-Schutzvorschlag und die HEMS-internen Ersatzwerte sind zwischen beiden Implementierungen noch nicht durchgängig abgestimmt.
+Die HEMS-Geräteklasse `battery` und die HEMS-internen Ersatzwerte sind zwischen beiden Implementierungen noch nicht durchgängig abgestimmt.
 Details und geprüfte Codebasis: [gemeinsamer Vertrag](../contract/contract_hems_energy_pilot/contract_hems_energy_pilot.md).
 
 Diese Datei ist der wichtigste Startpunkt, bevor man einer alten Spec-Aussage

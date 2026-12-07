@@ -218,7 +218,7 @@ class Device:
     label: str
     entity_prefix: str
     device_class: str  # CONTROLLABLE | BINARY
-    output_unit: str = "watt"  # "watt" | "ampere"
+    output_unit: str = "watt"  # seit HEMS D-074 immer Watt
     control_policy: str = "unknown"
     allowed_modes: tuple[str, ...] = ()
     actual_power_entity: str = ""
@@ -252,7 +252,8 @@ class ReadField:
 
 
 def _unit_suffix(output_unit: str) -> str:
-    return "a" if output_unit == "ampere" else "w"
+    """Helfer-Suffix; seit HEMS D-074 gibt es nur noch Watt (`_w`)."""
+    return "w"
 
 
 def read_fields(device: Device) -> list[ReadField]:
@@ -275,7 +276,7 @@ def read_fields(device: Device) -> list[ReadField]:
 
     p = device.entity_prefix
     u = _unit_suffix(device.output_unit)
-    unit_label = "A" if device.output_unit == "ampere" else "W"
+    unit_label = "W"
     freigabe = ReadField(
         "technische_freigabe",
         "Technische Freigabe",
@@ -366,8 +367,8 @@ def discover_from_hems_schema(schema: list[dict]) -> list[Device]:
     """Baut die Geräteliste aus dem HEMS-Kontrollschema (D-036).
 
     Klasse und Einheit werden aus den vorhandenen `ems_*`-Items abgeleitet:
-    `_min_technisch_*` => controllable, sonst `_leistung_w` => binary;
-    `_*_a` => Ampere, sonst Watt.
+    `_min_technisch_*` => controllable, sonst `_leistung_w` => binary. Einheit ist seit
+    HEMS D-074 immer Watt.
     """
     devices: list[Device] = []
     for group in schema:
@@ -402,11 +403,7 @@ def discover_from_hems_schema(schema: list[dict]) -> list[Device]:
         else:
             continue
 
-        is_ampere = any(re.search(r"_(?:min|max)_technisch_a$", e) for e in entities)
-        explicit_unit = (group.get("output_unit") or "").strip()
-        output_unit = explicit_unit if explicit_unit in ("ampere", "watt") else (
-            "ampere" if is_ampere else "watt"
-        )
+        output_unit = "watt"
 
         hems_fields = list(_fields_from_items(raw_items))
         request_entity = str(group.get("request_entity") or "").strip()
@@ -419,11 +416,7 @@ def discover_from_hems_schema(schema: list[dict]) -> list[Device]:
                     label="HEMS-Anforderung",
                     kind="bool" if device_class == BINARY else "number",
                     entity_id=request_entity,
-                    unit=(
-                        "" if device_class == BINARY else (
-                            "A" if output_unit == "ampere" else "W"
-                        )
-                    ),
+                    unit="" if device_class == BINARY else "W",
                     role="hems_request",
                     planning_relevant=True,
                 )

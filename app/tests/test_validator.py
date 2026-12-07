@@ -254,7 +254,7 @@ def _select_constraints():
 
 def test_input_select_valid_option_passes():
     plan = _plan([{"name": "wallbox", "prio_vorschlag": 10, "freigabe_vorschlag": True,
-                   "geschutzte_mindestleistung_a_vorschlag": 0.0,
+                   "geschutzte_mindestleistung_w_vorschlag": 0.0,
                    "extra_lademodus_vorschlag": "Schnell"}])
     result = validate(plan, _select_constraints(), now=NOW)
     assert result.ok

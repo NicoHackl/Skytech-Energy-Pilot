@@ -42,12 +42,6 @@ def test_inactive_extra_not_in_suggestion_keys():
     assert not any(k.startswith("extra_") for k in keys)
 
 
-def test_ampere_controllable_uses_a_suffix():
-    keys = suggestion_keys(_con("wallbox", unit="ampere"))
-    assert "geschutzte_mindestleistung_a_vorschlag" in keys
-    assert "geschutzte_mindestleistung_w_vorschlag" not in keys
-
-
 def _valid_plan_dict():
     plan = CandidatePlan(
         plan_id="p1",

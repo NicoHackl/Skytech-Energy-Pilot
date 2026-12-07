@@ -34,7 +34,6 @@ SUGGESTION_FIELDS: tuple[str, ...] = (
     "prio_vorschlag",
     "freigabe_vorschlag",
     "geschutzte_mindestleistung_w_vorschlag",
-    "geschutzte_mindestleistung_a_vorschlag",
 )
 
 # Muster der dynamischen Zusatz-Vorschlagsfelder (D-047), z.B. `extra_min_soc_auto_vorschlag`.
@@ -117,7 +116,6 @@ class DeviceSuggestion:
     prio_vorschlag: int | None = None
     freigabe_vorschlag: bool | None = None
     geschutzte_mindestleistung_w_vorschlag: float | None = None
-    geschutzte_mindestleistung_a_vorschlag: float | None = None
     extras: dict[str, float] = field(default_factory=dict)
     # Erzwungene Selbsterklärung (D-060), kein Vorschlagswert.
     begruendung: str = ""
@@ -160,11 +158,10 @@ def suggestion_keys(constraint: DeviceConstraint) -> list[str]:
     elif constraint.device_class == BINARY:
         keys = ["prio_vorschlag", "freigabe_vorschlag"]
     else:
-        suffix = "a" if constraint.output_unit == "ampere" else "w"
         keys = [
             "prio_vorschlag",
             "freigabe_vorschlag",
-            f"geschutzte_mindestleistung_{suffix}_vorschlag",
+            "geschutzte_mindestleistung_w_vorschlag",
         ]
     return keys + extra_suggestion_keys(constraint)
 
@@ -249,7 +246,6 @@ PLAN_JSON_SCHEMA: dict = {
                     "prio_vorschlag": {"type": "integer"},
                     "freigabe_vorschlag": {"type": "boolean"},
                     "geschutzte_mindestleistung_w_vorschlag": {"type": "number", "minimum": 0},
-                    "geschutzte_mindestleistung_a_vorschlag": {"type": "number", "minimum": 0},
                     # Selbsterklärung (D-060): Diagnose, kein Vorschlagswert.
                     "begruendung": {"type": "string"},
                     "angewandte_regeln": {"type": "array", "items": {"type": "string"}},
